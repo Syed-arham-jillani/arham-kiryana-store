@@ -2,7 +2,10 @@ import React from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import './BannerSlider.css';
+import "./BannerSlider.css";
+import Babycareproducts from "../src/assets/images/Babycareproducts.jpg";
+import Bestdealsonfruitsandvegetables from "../src/assets/images/Bestdealsonfruitsandvegetables.png";
+import Bestdeals from "../src/assets/images/Bestdeals.png";
 
 const CustomPrevArrow = (props) => {
   const { className, onClick } = props;
@@ -38,19 +41,19 @@ const BannerSlider = () => {
     <div className="slider-container">
       <Slider {...settings}>
         <div>
-          <img src="https://m.media-amazon.com/images/I/61zAjw4bqPL._SX3000_.jpg" alt="" />
+          <img src={Babycareproducts} alt="" />
         </div>
         <div>
-          <img src="https://m.media-amazon.com/images/I/81KkrQWEHIL._SX3000_.jpg" alt="" />
+          <img src={Bestdealsonfruitsandvegetables} alt="" />
         </div>
         <div>
-          <img src="https://m.media-amazon.com/images/I/61CiqVTRBEL._SX3000_.jpg" alt="" />
+          <img src={Bestdeals} alt="" />
         </div>
         <div>
-          <img src="https://m.media-amazon.com/images/I/61lwJy4B8PL._SX3000_.jpg" alt="" />
-        </div>
-        <div>
-          <img src="https://m.media-amazon.com/images/I/71Ie3JXGfVL._SX3000_.jpg" alt="" />
+          <img
+            src={"https://m.media-amazon.com/images/I/61lwJy4B8PL._SX3000_.jpg"}
+            alt=""
+          />
         </div>
       </Slider>
     </div>

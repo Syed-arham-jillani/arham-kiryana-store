@@ -1,40 +1,49 @@
-import React, { useState } from 'react';
-import './login.css';
-import { Link, useNavigate } from 'react-router-dom';
-import { auth , createUserWithEmailAndPassword, signInWithEmailAndPassword} from './firebase';
+import React, { useState } from "react";
+import "./login.css";
+import { Link, useNavigate } from "react-router-dom";
+import {
+  auth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+} from "./firebase";
+import akslogo from "../src/assets/images/akslogo.png";
 
 function Login() {
-    const navigate = useNavigate();
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
-    const signIn = e => {
-        e.preventDefault();
+  const signIn = (e) => {
+    e.preventDefault();
 
-        signInWithEmailAndPassword(auth, email, password)
-        .then(auth => {
-            navigate('/')
-        })
-        .catch(error => alert(error.message))
-    }
+    signInWithEmailAndPassword(auth, email, password)
+      .then((auth) => {
+        navigate("/");
+      })
+      .catch((error) => alert(error.message));
+  };
 
-    const register = e => {
-        e.preventDefault();
+  const register = (e) => {
+    e.preventDefault();
 
-        createUserWithEmailAndPassword(auth, email, password)
-            .then((auth) => {
-                console.log(auth);
-                if(auth) {
-                    navigate('/');
-                }
-            })
-            .catch(error => alert(error.message));
-    }
+    createUserWithEmailAndPassword(auth, email, password)
+      .then((auth) => {
+        console.log(auth);
+        if (auth) {
+          navigate("/");
+        }
+      })
+      .catch((error) => alert(error.message));
+  };
 
   return (
-    <div className='login'>
-      <Link to='/'>
-        <img className='login-image' src='https://pngimg.com/uploads/amazon/amazon_PNG1.png' alt='Amazon Logo' />
+    <div className="login">
+      <Link to="/">
+        <img
+          className="login-image"
+          src={akslogo}
+          alt="Arham Kiryana Store Logo"
+        />
       </Link>
 
       <div className="login-container">
@@ -42,20 +51,33 @@ function Login() {
 
         <form>
           <h5>E-mail</h5>
-          <input value={email} type='text' name='email' onChange={e => (setEmail(e.target.value))}/>
+          <input
+            value={email}
+            type="text"
+            name="email"
+            onChange={(e) => setEmail(e.target.value)}
+          />
 
           <h5>Password</h5>
-          <input value={password} type='password' name='password' onChange={e => (setPassword(e.target.value))}/>
+          <input
+            value={password}
+            type="password"
+            name="password"
+            onChange={(e) => setPassword(e.target.value)}
+          />
 
-          <button type='submit' className='login-signInButton' onClick={signIn}>Sign In</button>
+          <button type="submit" className="login-signInButton" onClick={signIn}>
+            Sign In
+          </button>
         </form>
 
         <p>
-          By signing-in you agree to the AMAZON FAKE CLONE Conditions of Use & Sale.
-           Please see our Privacy Notice, our Cookies Notice and our Interest-Based Ads notice.
+          By signing-in you agree to the Arham Kiryana Store Conditions of Use &
+          Sale. Please see our Privacy Notice, our Cookies Notice and our
+          Interest-Based Ads notice.
         </p>
-        <button className='login-registerButton' onClick={register}>
-          Create your Amazon Account
+        <button className="login-registerButton" onClick={register}>
+          Create your Arham Kiryana Store Account
         </button>
       </div>
     </div>
